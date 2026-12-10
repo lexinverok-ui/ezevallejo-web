@@ -785,7 +785,7 @@ p { margin: 0 0 1.1em; }
 /* ---------- Pie ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
-  padding: 72px var(--gutter) 28px;
+  padding: 72px var(--gutter) 32px;
   max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin: 0 auto;
   display: grid;
@@ -812,6 +812,85 @@ p { margin: 0 0 1.1em; }
 }
 .footer-bottom p { margin: 0; }
 .to-top:hover { color: var(--bone); }
+
+/* ---------- Firma del creador (ThinkDo) ---------- */
+.credit {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 4px;
+}
+.credit-link {
+  --td-blue: #3fb8e8;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .02);
+  color: var(--mute);
+  transition: border-color .25s, background-color .25s, box-shadow .25s, color .25s;
+}
+.credit-label {
+  font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.credit-logo {
+  width: auto;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+.credit-logo .td-think { transition: fill .25s; }
+.credit-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--td-blue);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: -12px; /* anula el gap mientras está oculto */
+  transition: max-width .35s cubic-bezier(.2,.7,.2,1), opacity .25s, margin .35s;
+}
+.credit-url svg { width: 14px; height: 14px; }
+
+.credit-link:hover,
+.credit-link:focus-visible {
+  border-color: var(--td-blue);
+  background: rgba(63, 184, 232, .07);
+  box-shadow: 0 0 0 4px rgba(63, 184, 232, .08), 0 0 32px rgba(63, 184, 232, .18);
+  color: var(--bone);
+}
+.credit-link:hover .td-think,
+.credit-link:focus-visible .td-think { fill: #fff; }
+.credit-link:hover .credit-url,
+.credit-link:focus-visible .credit-url {
+  max-width: 170px;
+  opacity: 1;
+  margin-left: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .credit-link:hover .td-cursor,
+  .credit-link:focus-visible .td-cursor { animation: td-blink 1s steps(1) infinite; }
+}
+@keyframes td-blink { 50% { opacity: 0; } }
+
+/* en pantallas táctiles no hay hover: la dirección se muestra siempre */
+@media (hover: none) {
+  .credit-url { max-width: 170px; opacity: 1; margin-left: 2px; }
+}
+@media (max-width: 400px) {
+  .credit-link { gap: 9px; padding: 9px 14px; }
+  .credit-logo { height: 19px; }
+  .credit-url { font-size: 12.5px; }
+}
 
 /* ---------- Visor de fotos ---------- */
 .lightbox {
